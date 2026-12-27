@@ -388,7 +388,7 @@ export const COMMAND_ITEMS = [
   { label: "Liver Failure Risk Test", href: "/predict/liver", category: "Diagnostics AI", desc: "Check blood values for potential liver issues", icon: FlaskConical },
   { label: "Kidney Disease Risk Test", href: "/predict/kidney", category: "Diagnostics AI", desc: "Staging and dialysis probability assessment", icon: Stethoscope },
   { label: "Diabetes Risk Test", href: "/predict/diabetes", category: "Diagnostics AI", desc: "Sugar level insulin resistance screening", icon: Activity },
-  { label: "Ask AI Doctor / Chat Assistant", href: "/chat", category: "Intelligence", desc: "Type medical questions to the smart AI helper", icon: MessageSquare },
+  { label: "Ask the assistant", href: "/chat", category: "Intelligence", desc: "Type medical questions to the smart AI helper", icon: MessageSquare },
   { label: "Platform Documents & Info", href: "/about", category: "Intelligence", desc: "Read platform manuals and server setup blueprints", icon: Info },
   { label: "Pricing & API Billing Details", href: "/pricing", category: "Intelligence", desc: "Hospital pricing plans and usage details", icon: CreditCard },
   { label: "User Profile Settings", href: "/profile", category: "Account", desc: "View your user name, email, and preferences", icon: Settings },
