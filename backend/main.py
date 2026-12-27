@@ -201,7 +201,14 @@ def create_default_admin():
 
 
 def seed_hospital_operations_data():
-    """Seeds default facility, departments, and beds if the database has none."""
+    """Seed demo hospital data. Runs only when SEED_DEMO_DATA is explicitly enabled.
+
+    The seed creates login-capable accounts with passwords published in this
+    repository, so it must never run by default on a reachable deployment.
+    """
+    if os.getenv("SEED_DEMO_DATA", "").strip().lower() not in {"1", "true", "yes", "on"}:
+        logger.info("Demo data seeding skipped; set SEED_DEMO_DATA=true for local demos only.")
+        return
     with database.get_db_context() as session:
         try:
             facility = session.query(models.HospitalFacility).first()
@@ -923,10 +930,8 @@ def root():
 
 @app.get("/healthz")
 def health():
-    return {
-        "status": "ok",
-        "diagnostics": startup_diagnostics
-    }
+    # Startup diagnostics hold database hosts and raw exception text; keep them private.
+    return {"status": "ok"}
 
 @app.get("/healthz/env")
 async def healthz_env(current_user: models.User = Depends(auth.get_current_user)):
@@ -948,7 +953,12 @@ def circuit_breaker():
     }
 
 @app.get("/healthz/time_predict")
-async def time_predict(background_tasks: BackgroundTasks):
+async def time_predict(
+    background_tasks: BackgroundTasks,
+    current_user: models.User = Depends(auth.get_current_user),
+):
+    if not auth.is_admin(current_user):
+        raise HTTPException(status_code=403, detail="Admin only")
     import time
 
     from backend import database
@@ -1067,8 +1077,13 @@ def get_licensing_status():
     }
 
 @app.post("/v1/licensing/activate")
-def activate_license_key(payload: LicenseActivationPayload):
-    """Validate and activate a B2B enterprise license key."""
+def activate_license_key(
+    payload: LicenseActivationPayload,
+    current_user: models.User = Depends(auth.get_current_user),
+):
+    """Validate and activate a B2B enterprise license key (admin only)."""
+    if not auth.is_admin(current_user):
+        raise HTTPException(status_code=403, detail="Admin only")
     from backend import licensing
     clean_key = payload.license_key.strip()
     is_valid, reason = licensing.verify_license_key(clean_key)
