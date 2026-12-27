@@ -31,7 +31,7 @@ services:
       - key: ALLOWED_HOSTS
         value: "*"
       - key: CORS_ORIGINS
-        value: "https://aurevia.health,https://www.aurevia.health"
+        value: "https://aurevia-health-ai.vercel.app"
       - key: RATE_LIMIT_REQUESTS_PER_MINUTE
         value: "60"
       - key: TESTING

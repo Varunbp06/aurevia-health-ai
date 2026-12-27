@@ -9,12 +9,19 @@ load_dotenv()
 
 def get_encryption_key() -> str:
     """Returns a 32-url-safe base64-encoded bytes string for ALE encryption.
-    Falls back to a default testing key if not set in environment."""
+    Refuses to start without DB_ENCRYPTION_KEY outside test runs."""
     key = os.getenv("DB_ENCRYPTION_KEY")
     if not key:
-        import warnings
-        warnings.warn("DB_ENCRYPTION_KEY not set. Using unsafe default key for development.")
-        return "vK1w0r7qYn_2Bq5b-2iL5f3LqYgJ3u1QcQZ1bXoZ0r0="
+        if os.getenv("TESTING", "").strip().lower() not in {"1", "true", "yes", "on"}:
+            raise RuntimeError(
+                "DB_ENCRYPTION_KEY must be set. Generate one with: python -c "
+                "\"from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())\""
+            )
+        # Test runs only: a throwaway key per process.
+        from cryptography.fernet import Fernet
+
+        key = Fernet.generate_key().decode()
+        os.environ["DB_ENCRYPTION_KEY"] = key
     return key
 
 

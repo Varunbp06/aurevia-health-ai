@@ -17,13 +17,13 @@
     "tailwind"
   ],
   "author": "Aurevia Health AI",
-  "homepage": "https://aurevia.health",
+  "homepage": "https://aurevia-health-ai.vercel.app",
   "repository": {
     "type": "git",
-    "url": "https://aurevia.health"
+    "url": "https://github.com/Varunbp06/aurevia-health-ai"
   },
   "bugs": {
-    "url": "https://aurevia.health/support"
+    "url": "https://github.com/Varunbp06/aurevia-health-ai/issues"
   },
   "private": true,
   "scripts": {

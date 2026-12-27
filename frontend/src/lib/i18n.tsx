@@ -24,7 +24,7 @@ const translations: Record<Language, Translations> = {
   en: {
     commandCenter: "Hospital Dashboard",
     patientRegistry: "Patients List",
-    engageCopilot: "Ask AI Doctor",
+    engageCopilot: "Ask the assistant",
     liveTelemetry: "Live Hospital Monitoring Layer",
     language: "Language",
     signIn: "Sign In",
@@ -41,7 +41,7 @@ const translations: Record<Language, Translations> = {
   es: {
     commandCenter: "Tablero de Control",
     patientRegistry: "Lista de Pacientes",
-    engageCopilot: "Preguntar al Doctor AI",
+    engageCopilot: "Preguntar al asistente",
     liveTelemetry: "Capa de Monitoreo de Hospital en Vivo",
     language: "Idioma",
     signIn: "Iniciar Sesión",
@@ -58,7 +58,7 @@ const translations: Record<Language, Translations> = {
   hi: {
     commandCenter: "अस्पताल डैशबोर्ड",
     patientRegistry: "मरीज़ों की सूची",
-    engageCopilot: "एआई डॉक्टर से पूछें",
+    engageCopilot: "सहायक से पूछें",
     liveTelemetry: "लाइव अस्पताल निगरानी प्रणाली",
     language: "भाषा",
     signIn: "लॉग इन करें",
@@ -75,7 +75,7 @@ const translations: Record<Language, Translations> = {
   te: {
     commandCenter: "ఆసుపత్రి డాష్‌బోర్డ్",
     patientRegistry: "రోగుల జాబితా",
-    engageCopilot: "AI డాక్టర్‌ని అడగండి",
+    engageCopilot: "సహాయకుడిని అడగండి",
     liveTelemetry: "లైవ్ హాస్పిటల్ పర్యవేక్షణ",
     language: "భాష",
     signIn: "సైన్ ఇన్",
@@ -92,7 +92,7 @@ const translations: Record<Language, Translations> = {
   fr: {
     commandCenter: "Tableau de Bord",
     patientRegistry: "Liste des Patients",
-    engageCopilot: "Demander au Docteur IA",
+    engageCopilot: "Demander à l'assistant",
     liveTelemetry: "Surveillance de l'Hôpital",
     language: "Langue",
     signIn: "Se Connecter",
@@ -109,7 +109,7 @@ const translations: Record<Language, Translations> = {
   de: {
     commandCenter: "Krankenhaus-Dashboard",
     patientRegistry: "Patientenliste",
-    engageCopilot: "KI-Arzt Fragen",
+    engageCopilot: "Assistenten fragen",
     liveTelemetry: "Live-Krankenhausüberwachung",
     language: "Sprache",
     signIn: "Anmelden",
@@ -126,7 +126,7 @@ const translations: Record<Language, Translations> = {
   zh: {
     commandCenter: "医院仪表板",
     patientRegistry: "患者列表",
-    engageCopilot: "询问 AI 医生",
+    engageCopilot: "询问助手",
     liveTelemetry: "实时医院监控",
     language: "语言",
     signIn: "登录",
@@ -143,7 +143,7 @@ const translations: Record<Language, Translations> = {
   ar: {
     commandCenter: "لوحة تحكم المستشفى",
     patientRegistry: "قائمة المرضى",
-    engageCopilot: "اسأل طبيب الذكاء الاصطناعي",
+    engageCopilot: "اسأل المساعد",
     liveTelemetry: "مراقبة المستشفى المباشرة",
     language: "اللغة",
     signIn: "تسجيل الدخول",
